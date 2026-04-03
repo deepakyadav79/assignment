@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luma Money – Personal Finance Companion</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <span class="brand-name">Luma Money</span>
+        </div>
+        <nav class="top-nav">
+          <button class="top-nav__btn top-nav__btn--primary">Get Started</button>
+        </nav>
+      </header>
+
+      <main class="app-main">
+        <!-- Left panel: screens -->
+        <section class="screen-panel">
+          <h1 class="page-title">Luma Money Prototype</h1>
+          <p class="page-subtitle">
+            A calm, friendly personal finance experience for young professionals.
+          </p>
+
+          <div class="screen-tabs" role="tablist">
+            <button class="screen-tab screen-tab--active" data-screen="onboarding" role="tab">
+              Onboarding
+            </button>
+            <button class="screen-tab" data-screen="home" role="tab">
+              Home
+            </button>
+            <button class="screen-tab" data-screen="activity" role="tab">
+              Activity
+            </button>
+            <button class="screen-tab" data-screen="goals" role="tab">
+              Goals
+            </button>
+            <button class="screen-tab" data-screen="insights" role="tab">
+              Insights
+            </button>
+            <button class="screen-tab" data-screen="profile" role="tab">
+              Profile
+            </button>
+          </div>
+
+          <div class="phone-frame">
+            <!-- Onboarding screen -->
+            <section class="screen screen--active" data-screen-id="onboarding">
+              <div class="screen-header">
+                <span class="pill" id="onboardingProgressPill">1 of 4</span>
+                <span class="screen-title" id="onboardingTitle">Meet Luma</span>
+              </div>
+
+              <!-- Onboarding steps -->
+              <div class="onboarding-stepper">
+                <section class="onboarding-step onboarding-step--active" data-step="1">
+                  <div class="screen-hero">
+                    <div class="orb"></div>
+                  </div>
+                  <h2 class="screen-heading">Understand your money, without the stress.</h2>
+                  <p class="screen-body">
+                    Luma gives you a clear, friendly view of where your money goes – no jargon, no judgment.
+                  </p>
+                </section>
+
+                <section class="onboarding-step" data-step="2">
+                  <div class="screen-hero">
+                    <div class="mini-donut" aria-hidden="true">
+                      <div class="mini-donut__slice mini-donut__slice--a"></div>
+                      <div class="mini-donut__slice mini-donut__slice--b"></div>
+                      <div class="mini-donut__slice mini-donut__slice--c"></div>
+                    </div>
+                  </div>
+                  <h2 class="screen-heading">See where your money goes.</h2>
+                  <p class="screen-body">
+                    We group spending into simple categories so you can understand patterns in seconds.
+                  </p>
+                </section>
+
+                <section class="onboarding-step" data-step="3">
+                  <div class="screen-hero">
+                    <div class="thermo" aria-hidden="true">
+                      <div class="thermo__fill" style="height: 35%"></div>
+                      <div class="thermo__cap"></div>
+                    </div>
+                  </div>
+                  <h2 class="screen-heading">Set gentle goals you can keep.</h2>
+                  <p class="screen-body">
+                    Small goals, visual progress, and kind reminders help you save without pressure.
+                  </p>
+                </section>
+
+                <section class="onboarding-step" data-step="4">
+                  <div class="screen-hero">
+                    <div class="reflection-badge" aria-hidden="true">Weekly Money Reflection</div>
+                  </div>
+                  <h2 class="screen-heading">Weekly Money Reflection (2 minutes).</h2>
+                  <p class="screen-body">
+                    Once a week, answer a few simple questions. Learn what felt worth it and plan one small
+                    change for next week.
+                  </p>
+                </section>
+              </div>
+
+              <div class="onboarding-cta-row">
+                <button class="secondary-btn secondary-btn--ghost" id="onboardingSkipBtn" type="button">
+                  Skip
+                </button>
+                <button class="primary-btn full-width" id="onboardingNextBtn" type="button">Continue</button>
+              </div>
+            </section>
+
+            <!-- Home / Dashboard -->
+            <section class="screen" data-screen-id="home">
+              <div class="screen-header">
+                <div>
+                  <p class="eyebrow">Good evening</p>
+                  <p class="screen-title">Aisha 👋</p>
+                </div>
+                <span class="chip chip--soft">3 week streak</span>
+              </div>
+
+              <div class="stack space-lg">
+                <article class="card">
+                  <p class="eyebrow">Available to spend</p>
+                  <p class="big-number">₹24,300</p>
+                  <div class="pill-row">
+                    <span class="pill">Income ₹55,000</span>
+                    <span class="pill">Bills ₹18,000</span>
+                    <span class="pill">Saved ₹12,700</span>
+                  </div>
+                </article>
+
+                <article class="card">
+                  <div class="card-header">
+                    <p class="card-title">This week’s spending</p>
+                    <p class="card-meta">₹9,200 of your usual ₹12,000</p>
+                  </div>
+                  <div class="progress-bar">
+                    <div class="progress-bar__fill" style="width: 60%"></div>
+                  </div>
+                  <div class="pill-row">
+                    <span class="pill pill--category">Food 34%</span>
+                    <span class="pill pill--category">Rides 22%</span>
+                    <span class="pill pill--category">Shopping 18%</span>
+                  </div>
+                </article>
+
+                <article class="card">
+                  <div class="card-header">
+                    <p class="card-title">Goals</p>
+                    <button class="link-btn small" id="newGoalBtn" type="button">New goal</button>
+                  </div>
+                  <div class="goal-row">
+                    <div class="goal-progress">
+                      <div class="goal-progress__ring goal-progress__ring--40"></div>
+                    </div>
+                    <div class="goal-copy">
+                      <p class="goal-name">Solo trip to Goa</p>
+                      <p class="goal-meta">₹6,000 of ₹15,000 • 3 months left</p>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card card--highlight">
+                  <p class="card-title">This week’s insight</p>
+                  <p class="card-body">
+                    You spent 18% less on food than last week. Nice work keeping delivery in check.
+                  </p>
+                  <button class="secondary-btn full-width" id="openInsightsBtn" type="button">
+                    Open insights
+                  </button>
+                </article>
+              </div>
+
+              <footer class="bottom-nav">
+                <button class="bottom-nav__item bottom-nav__item--active" data-screen="home" type="button">
+                  Home
+                </button>
+                <button class="bottom-nav__item" data-screen="activity" type="button">Activity</button>
+                <button class="bottom-nav__item" data-screen="goals" type="button">Goals</button>
+                <button class="bottom-nav__item" data-screen="insights" type="button">Insights</button>
+                <button class="bottom-nav__item" data-screen="profile" type="button">Profile</button>
+              </footer>
+            </section>
+
+            <!-- Activity -->
+            <section class="screen" data-screen-id="activity">
+              <div class="screen-header">
+                <p class="screen-title">Activity</p>
+                <span class="chip chip--soft">This week</span>
+              </div>
+
+              <div class="chip-group">
+                <button class="chip chip--selected" data-filter="All" type="button">All</button>
+                <button class="chip" data-filter="Food" type="button">Food</button>
+                <button class="chip" data-filter="Rides" type="button">Rides</button>
+                <button class="chip" data-filter="Shopping" type="button">Shopping</button>
+              </div>
+
+              <div class="summary-row">
+                <p class="summary-label">You spent</p>
+                <p class="summary-amount">₹9,200</p>
+                <p class="summary-context">across 23 transactions</p>
+              </div>
+
+              <div class="list">
+                <div class="list-day">
+                  <p class="list-day__label">Mon, 3 Apr • ₹1,250</p>
+                  <div class="transaction" data-category="Food">
+                    <div class="swipe-actions" aria-hidden="true">
+                      <button class="swipe-action" type="button" data-action="reclassify">
+                        Reclassify
+                      </button>
+                      <button
+                        class="swipe-action swipe-action--danger"
+                        type="button"
+                        data-action="hide"
+                      >
+                        Hide from insights
+                      </button>
+                    </div>
+                    <div class="transaction-row list-item" role="button" tabindex="0">
+                      <div>
+                        <p class="item-title">Swiggy</p>
+                        <p class="item-subtitle">Delivery • Food</p>
+                      </div>
+                      <p class="item-amount">₹480</p>
+                    </div>
+                  </div>
+
+                  <div class="transaction" data-category="Rides">
+                    <div class="swipe-actions" aria-hidden="true">
+                      <button class="swipe-action" type="button" data-action="reclassify">
+                        Reclassify
+                      </button>
+                      <button
+                        class="swipe-action swipe-action--danger"
+                        type="button"
+                        data-action="hide"
+                      >
+                        Hide from insights
+                      </button>
+                    </div>
+                    <div class="transaction-row list-item" role="button" tabindex="0">
+                      <div>
+                        <p class="item-title">Uber</p>
+                        <p class="item-subtitle">Rides</p>
+                      </div>
+                      <p class="item-amount">₹320</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Goals -->
+            <section class="screen" data-screen-id="goals">
+              <div class="screen-header">
+                <p class="screen-title">Goals</p>
+                <button class="primary-btn primary-btn--small">+ New goal</button>
+              </div>
+
+              <div class="stack space-md">
+                <article class="card goal-card">
+                  <div class="goal-card__left">
+                    <div class="goal-progress goal-progress--small">
+                      <div class="goal-progress__ring goal-progress__ring--40"></div>
+                    </div>
+                    <div>
+                      <p class="goal-name">Solo trip to Goa</p>
+                      <p class="goal-meta">₹6,000 of ₹15,000 • on track</p>
+                    </div>
+                  </div>
+                  <button class="secondary-btn secondary-btn--ghost small">View</button>
+                </article>
+
+                <article class="card goal-card">
+                  <div class="goal-card__left">
+                    <div class="goal-progress goal-progress--small">
+                      <div class="goal-progress__ring goal-progress__ring--70"></div>
+                    </div>
+                    <div>
+                      <p class="goal-name">Emergency cushion</p>
+                      <p class="goal-meta">₹21,000 of ₹30,000 • 2 months left</p>
+                    </div>
+                  </div>
+                  <button class="secondary-btn secondary-btn--ghost small">View</button>
+                </article>
+              </div>
+            </section>
+
+            <!-- Insights -->
+            <section class="screen" data-screen-id="insights">
+              <div class="screen-header">
+                <p class="screen-title">Insights</p>
+                <div class="segmented-control">
+                  <button
+                    class="segmented-control__btn segmented-control__btn--active"
+                    data-period="week"
+                    type="button"
+                  >
+                    This week
+                  </button>
+                  <button class="segmented-control__btn" data-period="month" type="button">
+                    This month
+                  </button>
+                </div>
+              </div>
+
+              <div class="stack space-md">
+                <article class="card">
+                  <p class="card-title">You spent 18% less on food</p>
+                  <p class="card-body">
+                    Compared to last week, your food spending has gone down. Whatever you did, it’s working.
+                  </p>
+                  <button class="secondary-btn full-width" id="viewFoodActivityBtn" type="button">
+                    View food activity
+                  </button>
+                </article>
+
+                <article class="card">
+                  <p class="card-title">Rides are trending up</p>
+                  <p class="card-body">
+                    Your ride spending is 25% higher than your usual week. Want to set a gentle cap for next week?
+                  </p>
+                  <button class="secondary-btn full-width" id="setSoftLimitBtn" type="button">
+                    Set soft limit
+                  </button>
+                </article>
+
+                <article class="card card--highlight">
+                  <p class="card-title">Weekly Money Reflection</p>
+                  <p class="card-body">
+                    Take 2 minutes to look back at this week’s spending, pick what felt worth it, and plan one small
+                    change for next week.
+                  </p>
+                  <button class="primary-btn full-width" id="startReflectionBtn" type="button">
+                    Start reflection
+                  </button>
+                </article>
+              </div>
+            </section>
+
+            <!-- Profile -->
+            <section class="screen" data-screen-id="profile">
+              <div class="screen-header">
+                <p class="screen-title">Profile</p>
+              </div>
+
+              <article class="card">
+                <p class="card-title">Aisha Verma</p>
+                <p class="card-body">Junior Product Manager • aisha@example.com</p>
+              </article>
+
+              <article class="card">
+                <p class="card-title">Preferences</p>
+                <div class="setting-row">
+                  <div>
+                    <p class="setting-label">Notifications</p>
+                    <p class="setting-help">Weekly summary + important alerts</p>
+                  </div>
+                  <span class="pill">Edit</span>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <p class="setting-label">Tone</p>
+                    <p class="setting-help">Reassuring</p>
+                  </div>
+                  <span class="pill">Edit</span>
+                </div>
+              </article>
+            </section>
+
+            <!-- Weekly Money Reflection modal (multi-step) -->
+            <div class="modal-overlay hidden" id="reflectionModal" role="dialog" aria-modal="true">
+              <div class="modal">
+                <div class="modal-header">
+                  <button class="link-btn small" type="button" id="reflectionBackBtn">Back</button>
+                  <span class="pill" id="reflectionProgressPill">Step 1 of 4</span>
+                  <button class="link-btn small" type="button" id="reflectionCloseBtn">Close</button>
+                </div>
+
+                <!-- Step 1 -->
+                <section class="reflection-step reflection-step--active" data-reflection-step="1">
+                  <h2 class="screen-heading modal-heading">How did this week feel?</h2>
+                  <p class="screen-body modal-body">
+                    Quick snapshot: spending was <b>₹9,200</b> this week (vs ₹10,000 last week).
+                  </p>
+
+                  <div class="radio-grid" role="radiogroup" aria-label="How did this week feel?">
+                    <label class="radio-card">
+                      <input type="radio" name="feel" value="Proud" />
+                      <span>Proud</span>
+                    </label>
+                    <label class="radio-card">
+                      <input type="radio" name="feel" value="Okay" />
+                      <span>Okay</span>
+                    </label>
+                    <label class="radio-card">
+                      <input type="radio" name="feel" value="Could be better" />
+                      <span>Could be better</span>
+                    </label>
+                    <label class="radio-card">
+                      <input type="radio" name="feel" value="Overwhelmed" />
+                      <span>Overwhelmed</span>
+                    </label>
+                  </div>
+
+                  <div class="modal-cta">
+                    <button class="primary-btn full-width" type="button" id="reflectionNext1Btn">
+                      Next
+                    </button>
+                  </div>
+                </section>
+
+                <!-- Step 2 -->
+                <section class="reflection-step" data-reflection-step="2">
+                  <h2 class="screen-heading modal-heading">What felt worth it?</h2>
+                  <p class="screen-body modal-body">
+                    Pick one category (or just one moment) that felt meaningful.
+                  </p>
+
+                  <div class="chip-group chip-group--modal">
+                    <button class="chip" data-pick="Food" type="button">Food</button>
+                    <button class="chip" data-pick="Rides" type="button">Rides</button>
+                    <button class="chip" data-pick="Shopping" type="button">Shopping</button>
+                    <button class="chip" data-pick="Bills" type="button">Bills</button>
+                  </div>
+
+                  <div class="modal-cta">
+                    <button class="primary-btn full-width" type="button" id="reflectionNext2Btn">
+                      Next
+                    </button>
+                  </div>
+                </section>
+
+                <!-- Step 3 -->
+                <section class="reflection-step" data-reflection-step="3">
+                  <h2 class="screen-heading modal-heading">A gentle next step</h2>
+                  <p class="screen-body modal-body" id="reflectionPlanCopy">
+                    Based on your picks, here’s a small, kind move for next week.
+                  </p>
+
+                  <div class="stack space-md" style="gap: 10px">
+                    <article class="card card--highlight" style="margin: 0">
+                      <p class="card-title" style="margin-bottom: 6px">Suggested plan</p>
+                      <p class="card-body" id="reflectionPlanText">Try “Cap Food delivery” at ₹X next week.</p>
+                    </article>
+                  </div>
+
+                  <div class="modal-cta modal-cta--two">
+                    <button class="secondary-btn full-width" type="button" id="reflectionMaybeBtn">
+                      Maybe later
+                    </button>
+                    <button class="primary-btn full-width" type="button" id="reflectionAcceptBtn">
+                      Sounds good
+                    </button>
+                  </div>
+                </section>
+
+                <!-- Step 4 -->
+                <section class="reflection-step" data-reflection-step="4">
+                  <h2 class="screen-heading modal-heading">Nice work checking in.</h2>
+                  <p class="screen-body modal-body">
+                    Your reflection is saved. You’ll get a reminder next week—at your chosen time.
+                  </p>
+
+                  <div class="success-badge" aria-hidden="true">Streak +1</div>
+
+                  <div class="modal-cta">
+                    <button class="primary-btn full-width" type="button" id="reflectionDoneBtn">
+                      Back to Insights
+                    </button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right panel: case study conclusion -->
+        <section class="copy-panel">
+          <h2 class="copy-heading">13. Conclusion – Luma Money</h2>
+          <p class="copy-body">
+            Luma Money is designed to be a calm, friendly financial companion for young professionals who want
+            awareness, not anxiety. By focusing on simple summaries, visual goals, and a unique Weekly Money Reflection
+            ritual, it encourages consistent check-ins and deeper understanding of spending habits.
+          </p>
+          <p class="copy-body">
+            The clean, modern UI, approachable copy, and emotionally supportive interactions aim to transform finance
+            from something users avoid into a small, sustainable habit that builds confidence over time. This concept
+            and structure are ready to be translated into Figma screens, prototypes, and a polished portfolio case study
+            for a product design evaluation.
+          </p>
+          <p class="copy-meta">
+            Use this prototype as a visual reference when building your Figma file – mirror the layout, cards, and
+            navigation, then expand with additional states and flows.
+          </p>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>Designed as a product design case study for a personal finance experience.</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
